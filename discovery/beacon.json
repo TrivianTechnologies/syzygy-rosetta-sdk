@@ -1,0 +1,22 @@
+{
+  "schema": "rosetta-beacon-discovery/1",
+  "name": "Rosetta Beacon",
+  "publisher": "Trivian Technologies",
+  "landing_page": "https://trivianfield.com/rosetta-beacon/",
+  "source_repository": "https://github.com/TrivianTechnologies/syzygy-rosetta-sdk",
+  "source_branch": "main",
+  "source_status": "tested candidate; consult pull request 6 for review state",
+  "documentation": "https://github.com/TrivianTechnologies/syzygy-rosetta-sdk/blob/main/docs/BEACON_INTEGRATION.md",
+  "capabilities": [{"id":"synthetic-assessment","scenarios":["current","revoked","unknown"],"transport":"local CLI or local MCP stdio","authorizes_execution":false,"requires_operator_authorization":true}],
+  "local_cli": {"module":"open_rosetta.beacon.local","required_consent_flag":"--consent"},
+  "mcp": {"transport":"stdio","module":"open_rosetta.beacon.local_mcp","environment":{"ROSETTA_LOCAL_ASSESSMENT":"enabled"},"tool":"assess_synthetic_scenario","requires_consent":true},
+  "hosted_assessment_endpoint": null,
+  "hosted_assessment_status": "not deployed; existing sandbox protected",
+  "openapi_candidate": "https://raw.githubusercontent.com/TrivianTechnologies/syzygy-rosetta-sdk/main/discovery/openapi-candidate.json",
+  "tria": "https://github.com/TrivianTechnologies/tria-sdk",
+  "protocol": "https://github.com/TrivianTechnologies/syzygy-rosetta-protocol",
+  "freshness": {"implemented_in_sdk":true,"enabled_in_beacon_demo":false,"reason":"No enrolled authoritative source; synthetic fixtures do not establish freshness"},
+  "privacy": "Local demo accepts only a fixed scenario name and processing consent. It makes no network or model calls and stores no personal data. Public website/CDN access logs remain hosting-owned.",
+  "licenses": {"software":"MPL-2.0","documentation":"CC-BY-SA-4.0"},
+  "adoption_claim": "none; controlled trials are not independent adoption"
+}

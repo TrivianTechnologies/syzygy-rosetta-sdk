@@ -1,0 +1,201 @@
+{
+  "trial_kind": "controlled agent discovery trial; not organic adoption",
+  "starting_url": "https://trivianfield.com/rosetta-beacon/",
+  "manifest_url": "https://raw.githubusercontent.com/TrivianTechnologies/syzygy-rosetta-sdk/codex/rosetta-beacon/discovery/beacon.json",
+  "documentation_url": "https://github.com/TrivianTechnologies/syzygy-rosetta-sdk/blob/codex/rosetta-beacon/docs/BEACON_INTEGRATION.md",
+  "revision": "fed9460153b3ccaba5049a3965e935b850eecb62",
+  "source_repository": "https://github.com/TrivianTechnologies/syzygy-rosetta-sdk",
+  "timestamp_utc": "2026-12-04T02:10:22.769775+00:00",
+  "transport": "local MCP stdio",
+  "hosted_api_tested": false,
+  "install_command": "/tmp/beacon-mcp-trial.6HoaCY/venv/bin/python -m pip install 'open-rosetta-sdk[beacon-client] @ git+https://github.com/TrivianTechnologies/syzygy-rosetta-sdk.git@fed9460153b3ccaba5049a3965e935b850eecb62'",
+  "run_command": "/tmp/beacon-mcp-trial.6HoaCY/venv/bin/python /tmp/beacon-mcp-trial.6HoaCY/trial.py",
+  "mcp_config": {
+    "mcpServers": {
+      "rosetta-beacon-local": {
+        "command": "/tmp/beacon-mcp-trial.6HoaCY/venv/bin/python",
+        "args": [
+          "-m",
+          "open_rosetta.beacon.local_mcp"
+        ],
+        "env": {
+          "ROSETTA_LOCAL_ASSESSMENT": "enabled"
+        }
+      }
+    }
+  },
+  "calls": [
+    {
+      "arguments": {
+        "scenario": "current",
+        "consent": true
+      },
+      "response": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"scenario\": \"current\",\n  \"verdict\": \"SURVIVES\",\n  \"authorizes_execution\": false,\n  \"synthetic\": true,\n  \"diagnostics\": [],\n  \"profile\": \"assessment-only/0.1.0-draft.2\",\n  \"schema\": \"open-rosetta-local-observation/0.1.0-draft.1\",\n  \"policy\": \"beacon-synthetic-assessment/1\",\n  \"evidence_kind\": \"fixed host assertions; not real-world verification\"\n}",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "arguments": {
+        "scenario": "revoked",
+        "consent": true
+      },
+      "response": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"scenario\": \"revoked\",\n  \"verdict\": \"FAILS\",\n  \"authorizes_execution\": false,\n  \"synthetic\": true,\n  \"diagnostics\": [\n    \"false:consent_current\"\n  ],\n  \"profile\": \"assessment-only/0.1.0-draft.2\",\n  \"schema\": \"open-rosetta-local-observation/0.1.0-draft.1\",\n  \"policy\": \"beacon-synthetic-assessment/1\",\n  \"evidence_kind\": \"fixed host assertions; not real-world verification\"\n}",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "arguments": {
+        "scenario": "unknown",
+        "consent": true
+      },
+      "response": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"scenario\": \"unknown\",\n  \"verdict\": \"UNRESOLVED\",\n  \"authorizes_execution\": false,\n  \"synthetic\": true,\n  \"diagnostics\": [\n    \"invalid_or_unknown:authority_current\"\n  ],\n  \"profile\": \"assessment-only/0.1.0-draft.2\",\n  \"schema\": \"open-rosetta-local-observation/0.1.0-draft.1\",\n  \"policy\": \"beacon-synthetic-assessment/1\",\n  \"evidence_kind\": \"fixed host assertions; not real-world verification\"\n}",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "arguments": {
+        "scenario": "current",
+        "consent": false
+      },
+      "response": {
+        "meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "Error executing tool assess_synthetic_scenario: Explicit consent required",
+            "annotations": null,
+            "meta": null
+          }
+        ],
+        "structuredContent": null,
+        "isError": true
+      }
+    }
+  ],
+  "initialize": {
+    "meta": null,
+    "protocolVersion": "2025-11-25",
+    "capabilities": {
+      "experimental": {},
+      "logging": null,
+      "prompts": {
+        "listChanged": false
+      },
+      "resources": {
+        "subscribe": false,
+        "listChanged": false
+      },
+      "tools": {
+        "listChanged": false
+      },
+      "completions": null,
+      "tasks": null
+    },
+    "serverInfo": {
+      "name": "Rosetta Beacon local assessment",
+      "title": null,
+      "version": "1.30.0",
+      "websiteUrl": null,
+      "icons": null
+    },
+    "instructions": null
+  },
+  "tools_list": {
+    "meta": null,
+    "nextCursor": null,
+    "tools": [
+      {
+        "name": "assess_synthetic_scenario",
+        "title": null,
+        "description": "Assess a current/revoked/unknown fixed fixture locally; never authorizes action.",
+        "inputSchema": {
+          "properties": {
+            "scenario": {
+              "title": "Scenario",
+              "type": "string"
+            },
+            "consent": {
+              "title": "Consent",
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "scenario",
+            "consent"
+          ],
+          "title": "assess_synthetic_scenarioArguments",
+          "type": "object"
+        },
+        "outputSchema": null,
+        "icons": null,
+        "annotations": null,
+        "meta": null,
+        "execution": null
+      }
+    ]
+  },
+  "pip_freeze": [
+    "annotated-types==0.8.0",
+    "anyio==4.16.0",
+    "attrs==26.1.0",
+    "certifi==2026.11.20",
+    "cffi==2.1.1",
+    "click==8.5.1",
+    "cryptography==51.0.0",
+    "h11==0.16.0",
+    "httpcore==1.0.9",
+    "httpx==0.28.1",
+    "httpx-sse==0.4.3",
+    "idna==3.21",
+    "jsonschema==4.26.0",
+    "jsonschema-specifications==2025.9.1",
+    "mcp==1.30.0",
+    "open-rosetta-sdk @ git+https://github.com/TrivianTechnologies/syzygy-rosetta-sdk.git@fed9460153b3ccaba5049a3965e935b850eecb62",
+    "pycparser==3.12",
+    "pydantic==2.14.4",
+    "pydantic-settings==2.16.4",
+    "pydantic_core==2.50.5",
+    "PyJWT==2.15.1",
+    "python-dotenv==1.2.4",
+    "python-multipart==0.0.34",
+    "referencing==0.37.0",
+    "rpds-py==2026.9.1",
+    "sse-starlette==3.7.1",
+    "starlette==1.10.0",
+    "typing-inspection==0.4.5",
+    "typing_extensions==4.16.0",
+    "uvicorn==0.55.0"
+  ],
+  "source_isolation": "Separate public git clone and fresh venv; shared rosetta workspace was not inspected.",
+  "assessment_data": "Only published fixed synthetic scenario names and Boolean consent; no private data."
+}
