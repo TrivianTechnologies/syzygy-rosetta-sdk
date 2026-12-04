@@ -1,0 +1,216 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Rosetta Beacon",
+    "version": "0.1.0",
+    "description": "UNDEPLOYED HTTP candidate. No public assessment server is available. See the discovery manifest for authorized local integration."
+  },
+  "paths": {
+    "/.well-known/rosetta-beacon.json": {
+      "get": {
+        "summary": "Manifest",
+        "operationId": "manifest__well_known_rosetta_beacon_json_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/assess": {
+      "post": {
+        "summary": "Assessment",
+        "description": "Fixed synthetic Rosetta assessment. Never authorizes execution. Explicit processing consent and scoped bearer required.",
+        "operationId": "assessSyntheticScenario",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Demo"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Demo": {
+        "properties": {
+          "scenario": {
+            "type": "string",
+            "enum": [
+              "current",
+              "revoked",
+              "unknown"
+            ],
+            "title": "Scenario"
+          },
+          "consent": {
+            "type": "boolean",
+            "title": "Consent"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "scenario",
+          "consent"
+        ],
+        "title": "Demo"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "Result": {
+        "properties": {
+          "scenario": {
+            "type": "string",
+            "title": "Scenario"
+          },
+          "verdict": {
+            "type": "string",
+            "title": "Verdict"
+          },
+          "authorizes_execution": {
+            "type": "boolean",
+            "const": false,
+            "title": "Authorizes Execution"
+          },
+          "synthetic": {
+            "type": "boolean",
+            "const": true,
+            "title": "Synthetic"
+          },
+          "diagnostics": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Diagnostics"
+          },
+          "profile": {
+            "type": "string",
+            "title": "Profile"
+          },
+          "schema": {
+            "type": "string",
+            "title": "Schema"
+          },
+          "policy": {
+            "type": "string",
+            "title": "Policy"
+          },
+          "evidence_kind": {
+            "type": "string",
+            "title": "Evidence Kind"
+          }
+        },
+        "type": "object",
+        "required": [
+          "scenario",
+          "verdict",
+          "authorizes_execution",
+          "synthetic",
+          "diagnostics",
+          "profile",
+          "schema",
+          "policy",
+          "evidence_kind"
+        ],
+        "title": "Result"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    },
+    "securitySchemes": {
+      "HTTPBearer": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    }
+  },
+  "servers": []
+}
