@@ -1,3 +1,8 @@
+> Historical November preparation record. Current December status, live discovery URL,
+> and operating boundaries are in [BEACON_HANDOFF.md](BEACON_HANDOFF.md).
+> The December directive authorizes deployment; the remaining blocker is meeting
+> zero-expenditure and no-Sandbox-disruption constraints, not missing blanket approval.
+
 # Rosetta Beacon — implementation and release evidence
 
 Prepared 2026-11-08 (America/Los_Angeles). Status: local release candidate;

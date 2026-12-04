@@ -1,7 +1,7 @@
 # Discover and evaluate Rosetta
 
 Public discovery entry: https://trivianfield.com/rosetta-beacon/
-Machine manifest: https://raw.githubusercontent.com/TrivianTechnologies/syzygy-rosetta-sdk/codex/rosetta-beacon/discovery/beacon.json
+Machine manifest: https://raw.githubusercontent.com/TrivianTechnologies/syzygy-rosetta-sdk/main/discovery/beacon.json
 
 The public page and manifest describe the actual integration paths. A dedicated
 hosted assessment POST endpoint is **not deployed**. Do not send credentials or

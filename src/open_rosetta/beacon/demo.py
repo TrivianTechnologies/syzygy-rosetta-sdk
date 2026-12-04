@@ -21,4 +21,3 @@ def demonstrate(scenario):
         authorizes_execution=report.authorizes_execution, synthetic=True,
         diagnostics=list(report.diagnostics), profile=report.profile, schema=report.schema,
         policy=POLICY, evidence_kind='fixed host assertions; not real-world verification')
-

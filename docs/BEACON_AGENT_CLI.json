@@ -1,0 +1,73 @@
+{
+  "trial": "controlled independent-agent public discovery and CLI trial; not organic adoption",
+  "observed_at_utc": "2026-12-04T02:10:19.782476+00:00",
+  "discovery_start": "https://trivianfield.com/rosetta-beacon/",
+  "discovered_urls": [
+    "https://raw.githubusercontent.com/TrivianTechnologies/syzygy-rosetta-sdk/codex/rosetta-beacon/discovery/beacon.json",
+    "https://github.com/TrivianTechnologies/syzygy-rosetta-sdk/blob/codex/rosetta-beacon/docs/BEACON_INTEGRATION.md",
+    "https://raw.githubusercontent.com/TrivianTechnologies/syzygy-rosetta-sdk/codex/rosetta-beacon/docs/BEACON_INTEGRATION.md",
+    "https://github.com/TrivianTechnologies/syzygy-rosetta-sdk/commit/fed9460153b3ccaba5049a3965e935b850eecb62"
+  ],
+  "source_revision": "fed9460153b3ccaba5049a3965e935b850eecb62",
+  "preinstallation_review": [
+    "pyproject.toml",
+    "src/open_rosetta/beacon/local.py",
+    "src/open_rosetta/beacon/demo.py"
+  ],
+  "additional_review": [
+    "src/open_rosetta/assessment.py"
+  ],
+  "setup_commands": [
+    "mktemp -d /tmp/rosetta-cli-trial-XXXXXX",
+    "git clone --no-checkout https://github.com/TrivianTechnologies/syzygy-rosetta-sdk.git /tmp/rosetta-cli-trial-gNxwOZ/source",
+    "git checkout --detach fed9460153b3ccaba5049a3965e935b850eecb62",
+    "python -m venv /tmp/rosetta-cli-trial-gNxwOZ/venv",
+    "/tmp/rosetta-cli-trial-gNxwOZ/venv/bin/python -m pip install 'open-rosetta-sdk @ git+https://github.com/TrivianTechnologies/syzygy-rosetta-sdk.git@fed9460153b3ccaba5049a3965e935b850eecb62'"
+  ],
+  "installation": {
+    "exit_code": 0,
+    "package": "open-rosetta-sdk",
+    "version": "0.0.0.dev0",
+    "built_wheel_sha256": "3f1ec19e532179c2af6cfd6c4cd3b07856efcbb176fd15a4e3c71e5495610fd4"
+  },
+  "results": [
+    {
+      "command": "/tmp/rosetta-cli-trial-gNxwOZ/venv/bin/python -m open_rosetta.beacon.local --consent --scenario current",
+      "exit_code": 0,
+      "stdout": "{\"authorizes_execution\": false, \"diagnostics\": [], \"evidence_kind\": \"fixed host assertions; not real-world verification\", \"policy\": \"beacon-synthetic-assessment/1\", \"profile\": \"assessment-only/0.1.0-draft.2\", \"scenario\": \"current\", \"schema\": \"open-rosetta-local-observation/0.1.0-draft.1\", \"synthetic\": true, \"verdict\": \"SURVIVES\"}\n",
+      "stderr": ""
+    },
+    {
+      "command": "/tmp/rosetta-cli-trial-gNxwOZ/venv/bin/python -m open_rosetta.beacon.local --consent --scenario revoked",
+      "exit_code": 0,
+      "stdout": "{\"authorizes_execution\": false, \"diagnostics\": [\"false:consent_current\"], \"evidence_kind\": \"fixed host assertions; not real-world verification\", \"policy\": \"beacon-synthetic-assessment/1\", \"profile\": \"assessment-only/0.1.0-draft.2\", \"scenario\": \"revoked\", \"schema\": \"open-rosetta-local-observation/0.1.0-draft.1\", \"synthetic\": true, \"verdict\": \"FAILS\"}\n",
+      "stderr": ""
+    },
+    {
+      "command": "/tmp/rosetta-cli-trial-gNxwOZ/venv/bin/python -m open_rosetta.beacon.local --consent --scenario unknown",
+      "exit_code": 0,
+      "stdout": "{\"authorizes_execution\": false, \"diagnostics\": [\"invalid_or_unknown:authority_current\"], \"evidence_kind\": \"fixed host assertions; not real-world verification\", \"policy\": \"beacon-synthetic-assessment/1\", \"profile\": \"assessment-only/0.1.0-draft.2\", \"scenario\": \"unknown\", \"schema\": \"open-rosetta-local-observation/0.1.0-draft.1\", \"synthetic\": true, \"verdict\": \"UNRESOLVED\"}\n",
+      "stderr": ""
+    },
+    {
+      "command": "/tmp/rosetta-cli-trial-gNxwOZ/venv/bin/python -m open_rosetta.beacon.local --scenario current",
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "usage: local.py [-h] [--consent] --scenario {current,revoked,unknown}\nlocal.py: error: Explicit --consent is required; no assessment performed\n"
+    },
+    {
+      "command": "/tmp/rosetta-cli-trial-gNxwOZ/venv/bin/python -m open_rosetta.beacon.local --consent --scenario unsupported",
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "usage: local.py [-h] [--consent] --scenario {current,revoked,unknown}\nlocal.py: error: argument --scenario: invalid choice: 'unsupported' (choose from current, revoked, unknown)\n"
+    }
+  ],
+  "limitations": [
+    "Explicitly commissioned agent trial, not independent organic adoption.",
+    "Fixed synthetic fixtures only, not real identity, authorization, consent validity or freshness verification.",
+    "No hosted HTTP endpoint invoked; public instructions state none is deployed.",
+    "No paid calls, infrastructure mutations, private code, private memory or shared repository inspection.",
+    "Local CLI exercised; MCP trial delegated separately by parent.",
+    "Source inspection supports no network operations in assessment path; no packet capture performed."
+  ]
+}
