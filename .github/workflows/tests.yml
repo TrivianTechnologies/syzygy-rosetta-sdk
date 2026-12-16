@@ -3,6 +3,7 @@ on:
   pull_request:
   push:
     branches: [main]
+    tags: ['beacon-v*']
 permissions:
   contents: read
 jobs:
@@ -34,11 +35,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m pip install -r deploy/beacon/requirements.lock
-      - run: python -m pip install --no-deps .
+      - run: python -m pip install --require-hashes --only-binary=:all: -r deploy/beacon/linux-py312.lock
+      - run: python -m pip install --no-deps --no-index --no-build-isolation .
       - run: python -m pip check
+      - run: python beacon_tests/check_release.py
       - run: python -m pytest -q beacon_tests
+      - run: python -I beacon_tests/check_local_network.py
       - run: python beacon_tests/run_clients.py
