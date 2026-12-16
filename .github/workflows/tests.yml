@@ -41,7 +41,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m pip install --require-hashes --only-binary=:all: -r deploy/beacon/linux-py312.lock
+      - run: python -m pip install --require-hashes -r deploy/beacon/linux-py312.lock --only-binary=":all:"
       - run: python -m pip install --no-deps --no-index --no-build-isolation .
       - run: python -m pip check
       - run: python beacon_tests/check_release.py
