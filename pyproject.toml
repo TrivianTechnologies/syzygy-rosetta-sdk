@@ -24,7 +24,7 @@ allow-direct-references = true
 packages = ["src/open_rosetta"]
 
 [tool.hatch.build.targets.sdist]
-include = ["/LICENSE.md", "/LICENSE-MPL-2.0.txt", "/LICENSE-DOCUMENTATION.md", "/NOTICE.md", "/README.md", "/CANDIDATE.txt", "/evidence", "/pyproject.toml", "/src/open_rosetta", "/tests", "/examples", "/docs", "/beacon_tests", "/deploy", "/discovery"]
+include = ["/LICENSE.md", "/LICENSE-MPL-2.0.txt", "/LICENSE-DOCUMENTATION.md", "/NOTICE.md", "/README.md", "/SECURITY.md", "/CANDIDATE.txt", "/evidence", "/pyproject.toml", "/src/open_rosetta", "/tests", "/examples", "/docs", "/beacon_tests", "/deploy", "/discovery"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
