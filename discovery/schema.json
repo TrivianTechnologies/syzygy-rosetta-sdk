@@ -1,0 +1,767 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Rosetta Beacon discovery 1.1.0 — local assessment profile",
+  "$defs": {
+    "resource": {
+      "type": "object",
+      "required": [
+        "revision",
+        "path",
+        "url",
+        "sha256"
+      ],
+      "properties": {
+        "revision": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "path": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_./-]+$"
+        },
+        "url": {
+          "type": "string",
+          "pattern": "^https://raw\\.githubusercontent\\.com/TrivianTechnologies/syzygy\\-rosetta\\-sdk/[0-9a-f]{40}/[A-Za-z0-9_./-]+$"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "type": "object",
+  "required": [
+    "schema",
+    "name",
+    "publisher",
+    "landing_page",
+    "source_repository",
+    "source_branch",
+    "source_status",
+    "documentation",
+    "capabilities",
+    "local_cli",
+    "mcp",
+    "hosted_assessment_endpoint",
+    "hosted_assessment_status",
+    "openapi_candidate",
+    "tria",
+    "protocol",
+    "freshness",
+    "privacy",
+    "licenses",
+    "adoption_claim",
+    "version",
+    "name_status",
+    "identity",
+    "reviewed_revision",
+    "artifact_revision",
+    "release",
+    "architecture",
+    "installation",
+    "resources",
+    "assessment_semantics",
+    "gates",
+    "gate_combination",
+    "human_approval",
+    "does_not_establish",
+    "deployment_limits",
+    "evidence_summary",
+    "evidence",
+    "claim_map",
+    "evidence_definitions"
+  ],
+  "properties": {
+    "schema": {
+      "const": "rosetta-beacon-discovery/1"
+    },
+    "name": {
+      "const": "Rosetta Beacon"
+    },
+    "publisher": {
+      "const": "Trivian Technologies"
+    },
+    "landing_page": {
+      "const": "https://trivianfield.com/rosetta-beacon/"
+    },
+    "source_repository": {
+      "const": "https://github.com/TrivianTechnologies/syzygy-rosetta-sdk"
+    },
+    "source_branch": {
+      "const": "main"
+    },
+    "source_status": {
+      "type": "string",
+      "minLength": 1
+    },
+    "documentation": {
+      "type": "string",
+      "pattern": "^https://github\\.com/TrivianTechnologies/syzygy\\-rosetta\\-sdk/blob/[0-9a-f]{40}/docs/BEACON_INTEGRATION[.]md$"
+    },
+    "capabilities": {
+      "const": [
+        {
+          "id": "synthetic-assessment",
+          "scenarios": [
+            "current",
+            "revoked",
+            "unknown"
+          ],
+          "transport": "local CLI or local MCP stdio",
+          "authorizes_execution": false,
+          "requires_operator_authorization": true,
+          "operator_authorization_enforced_by": "integrating_host_if_configured"
+        }
+      ]
+    },
+    "local_cli": {
+      "const": {
+        "module": "open_rosetta.beacon.local",
+        "required_consent_flag": "--consent"
+      }
+    },
+    "mcp": {
+      "const": {
+        "transport": "stdio",
+        "module": "open_rosetta.beacon.local_mcp",
+        "environment": {
+          "ROSETTA_LOCAL_ASSESSMENT": "enabled"
+        },
+        "tool": "assess_synthetic_scenario",
+        "requires_consent": true
+      }
+    },
+    "hosted_assessment_endpoint": {
+      "const": null
+    },
+    "hosted_assessment_status": {
+      "const": "undeployed"
+    },
+    "openapi_candidate": {
+      "type": "string",
+      "pattern": "^https://raw\\.githubusercontent\\.com/TrivianTechnologies/syzygy\\-rosetta\\-sdk/[0-9a-f]{40}/[A-Za-z0-9_./-]+$"
+    },
+    "tria": {
+      "const": "https://github.com/TrivianTechnologies/tria-sdk"
+    },
+    "protocol": {
+      "const": "https://github.com/TrivianTechnologies/syzygy-rosetta-protocol"
+    },
+    "freshness": {
+      "const": {
+        "implemented_in_sdk": true,
+        "enabled_in_beacon_demo": false,
+        "reason": "No authoritative source enrolled. Synthetic fixtures do not establish freshness."
+      }
+    },
+    "privacy": {
+      "type": "string",
+      "minLength": 1
+    },
+    "licenses": {
+      "const": {
+        "software": "MPL-2.0",
+        "documentation": "CC-BY-SA-4.0"
+      }
+    },
+    "adoption_claim": {
+      "type": "string",
+      "minLength": 1
+    },
+    "version": {
+      "const": "1.1.0"
+    },
+    "name_status": {
+      "const": "published"
+    },
+    "identity": {
+      "const": {
+        "github_organization": "TrivianTechnologies",
+        "organization_id": 336547142,
+        "repository_id": 1258881706,
+        "repository": "syzygy-rosetta-sdk"
+      }
+    },
+    "reviewed_revision": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "artifact_revision": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "release": {
+      "const": {
+        "initial_pull_request": 6,
+        "merge_commit": "87c2d154a6f21fd065c9c32c3c18c13bfa2d7975",
+        "package": "open-rosetta-sdk",
+        "package_version": "0.0.0.dev0"
+      }
+    },
+    "architecture": {
+      "const": {
+        "beacon": "public discovery",
+        "demo": "local CLI and MCP stdio",
+        "engine": "Syzygy Rosetta SDK assessment profile",
+        "tria": "separate governance kernel",
+        "private_runtime_required": false
+      }
+    },
+    "installation": {
+      "type": "object",
+      "required": [
+        "python",
+        "vcs",
+        "extra_for_stdio",
+        "locked_platform",
+        "checkout"
+      ],
+      "properties": {
+        "python": {
+          "const": ">=3.11"
+        },
+        "vcs": {
+          "const": "git"
+        },
+        "extra_for_stdio": {
+          "const": "beacon-client"
+        },
+        "locked_platform": {
+          "const": "CPython 3.12 Linux x86_64 glibc 2.34+"
+        },
+        "checkout": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        }
+      },
+      "additionalProperties": false
+    },
+    "resources": {
+      "type": "object",
+      "required": [
+        "lock",
+        "guide",
+        "schema",
+        "security",
+        "openapi",
+        "listing_source",
+        "handoff"
+      ],
+      "properties": {
+        "lock": {
+          "$ref": "#/$defs/resource"
+        },
+        "guide": {
+          "$ref": "#/$defs/resource"
+        },
+        "schema": {
+          "$ref": "#/$defs/resource"
+        },
+        "security": {
+          "$ref": "#/$defs/resource"
+        },
+        "openapi": {
+          "$ref": "#/$defs/resource"
+        },
+        "listing_source": {
+          "$ref": "#/$defs/resource"
+        },
+        "handoff": {
+          "$ref": "#/$defs/resource"
+        }
+      },
+      "additionalProperties": false
+    },
+    "assessment_semantics": {
+      "type": "object",
+      "required": [
+        "result_values",
+        "scenarios",
+        "results_are_permission",
+        "authorizes_execution",
+        "synthetic",
+        "real_world_verification",
+        "errors_are_assessments"
+      ],
+      "properties": {
+        "result_values": {
+          "const": [
+            "SURVIVES",
+            "FAILS",
+            "UNRESOLVED"
+          ]
+        },
+        "scenarios": {
+          "const": {
+            "current": "SURVIVES",
+            "revoked": "FAILS",
+            "unknown": "UNRESOLVED"
+          }
+        },
+        "results_are_permission": {
+          "const": false
+        },
+        "authorizes_execution": {
+          "const": false
+        },
+        "synthetic": {
+          "const": true
+        },
+        "real_world_verification": {
+          "const": false
+        },
+        "errors_are_assessments": {
+          "const": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "gates": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "prefixItems": [
+        {
+          "type": "object",
+          "required": [
+            "id",
+            "surface",
+            "kind",
+            "parameter",
+            "enforced_by",
+            "set_by",
+            "agent_suppliable",
+            "effect_if_absent",
+            "verifies_requester",
+            "is_authorization"
+          ],
+          "properties": {
+            "id": {
+              "const": "cli_consent_flag"
+            },
+            "surface": {
+              "const": "local_cli"
+            },
+            "kind": {
+              "const": "acknowledgement_parameter"
+            },
+            "parameter": {
+              "const": "--consent"
+            },
+            "enforced_by": {
+              "const": "beacon_input_check"
+            },
+            "set_by": {
+              "const": "caller_of_command"
+            },
+            "agent_suppliable": {
+              "const": "yes"
+            },
+            "effect_if_absent": {
+              "const": "exit_2_without_assessment"
+            },
+            "verifies_requester": {
+              "const": false
+            },
+            "is_authorization": {
+              "const": false
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "id",
+            "surface",
+            "kind",
+            "parameter",
+            "enforced_by",
+            "set_by",
+            "agent_suppliable",
+            "effect_if_absent",
+            "verifies_requester",
+            "is_authorization"
+          ],
+          "properties": {
+            "id": {
+              "const": "mcp_enablement_env"
+            },
+            "surface": {
+              "const": "local_mcp"
+            },
+            "kind": {
+              "const": "deployment_time_enablement"
+            },
+            "parameter": {
+              "const": "ROSETTA_LOCAL_ASSESSMENT=enabled"
+            },
+            "enforced_by": {
+              "const": "beacon_input_check"
+            },
+            "set_by": {
+              "const": "controller_of_client_server_config_or_process_env"
+            },
+            "agent_suppliable": {
+              "const": "depends_on_runtime"
+            },
+            "effect_if_absent": {
+              "const": "startup_fails_before_server_creation"
+            },
+            "verifies_requester": {
+              "const": false
+            },
+            "is_authorization": {
+              "const": false
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "id",
+            "surface",
+            "kind",
+            "parameter",
+            "enforced_by",
+            "set_by",
+            "agent_suppliable",
+            "effect_if_absent",
+            "verifies_requester",
+            "is_authorization"
+          ],
+          "properties": {
+            "id": {
+              "const": "mcp_consent_argument"
+            },
+            "surface": {
+              "const": "local_mcp"
+            },
+            "kind": {
+              "const": "acknowledgement_parameter"
+            },
+            "parameter": {
+              "const": "consent:true"
+            },
+            "enforced_by": {
+              "const": "beacon_input_check"
+            },
+            "set_by": {
+              "const": "caller_of_tool"
+            },
+            "agent_suppliable": {
+              "const": "yes"
+            },
+            "effect_if_absent": {
+              "const": "call_refused"
+            },
+            "verifies_requester": {
+              "const": false
+            },
+            "is_authorization": {
+              "const": false
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "gate_combination": {
+      "type": "object",
+      "required": [
+        "mcp",
+        "members"
+      ],
+      "properties": {
+        "mcp": {
+          "const": "all_of"
+        },
+        "members": {
+          "const": [
+            "mcp_enablement_env",
+            "mcp_consent_argument"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "human_approval": {
+      "type": "object",
+      "required": [
+        "enforced_by_beacon",
+        "attested_by_beacon",
+        "provided_by",
+        "operator_guidance"
+      ],
+      "properties": {
+        "enforced_by_beacon": {
+          "const": false
+        },
+        "attested_by_beacon": {
+          "const": false
+        },
+        "provided_by": {
+          "const": "integrating_runtime_or_client_if_configured"
+        },
+        "operator_guidance": {
+          "const": "Verify required approval outside agent control before installing or invoking. Stop if unverifiable."
+        }
+      },
+      "additionalProperties": false
+    },
+    "does_not_establish": {
+      "const": [
+        "human_identity",
+        "consent_provenance",
+        "informed_human_consent",
+        "human_controlled_trust_boundary",
+        "real_world_authorization",
+        "real_world_freshness"
+      ]
+    },
+    "deployment_limits": {
+      "type": "object",
+      "required": [
+        "hosted_assessment_endpoint",
+        "remote_mcp_endpoint",
+        "openapi_candidate_status",
+        "do_not_send_to"
+      ],
+      "properties": {
+        "hosted_assessment_endpoint": {
+          "const": null
+        },
+        "remote_mcp_endpoint": {
+          "const": null
+        },
+        "openapi_candidate_status": {
+          "const": "undeployed"
+        },
+        "do_not_send_to": {
+          "const": [
+            "TRIA Conversational Sandbox"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "evidence_summary": {
+      "type": "object",
+      "required": [
+        "commissioned_testing",
+        "independent_execution",
+        "controlled_discovery",
+        "organic_adoption",
+        "as_of"
+      ],
+      "properties": {
+        "commissioned_testing": {
+          "enum": [
+            "present",
+            "none_recorded",
+            "unknown"
+          ]
+        },
+        "independent_execution": {
+          "enum": [
+            "present",
+            "none_recorded",
+            "unknown"
+          ]
+        },
+        "controlled_discovery": {
+          "enum": [
+            "present",
+            "none_recorded",
+            "unknown"
+          ]
+        },
+        "organic_adoption": {
+          "enum": [
+            "present",
+            "none_recorded",
+            "unknown"
+          ]
+        },
+        "as_of": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        }
+      },
+      "additionalProperties": false
+    },
+    "evidence": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "revision",
+          "path",
+          "url",
+          "sha256",
+          "id",
+          "reviewed_revision",
+          "commissioned_by",
+          "executed_by",
+          "evaluator_given",
+          "separately_configured",
+          "properties",
+          "demonstrates",
+          "does_not_demonstrate"
+        ],
+        "properties": {
+          "revision": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{40}$"
+          },
+          "path": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_./-]+$"
+          },
+          "url": {
+            "type": "string",
+            "pattern": "^https://raw\\.githubusercontent\\.com/TrivianTechnologies/syzygy\\-rosetta\\-sdk/[0-9a-f]{40}/[A-Za-z0-9_./-]+$"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "reviewed_revision": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{40}$"
+          },
+          "commissioned_by": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "executed_by": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evaluator_given": {
+            "enum": [
+              "discovery_url",
+              "instructions",
+              "unknown",
+              "unseeded"
+            ]
+          },
+          "separately_configured": {
+            "type": "boolean"
+          },
+          "properties": {
+            "type": "object",
+            "required": [
+              "commissioned_testing",
+              "independent_execution",
+              "controlled_discovery",
+              "organic_adoption"
+            ],
+            "properties": {
+              "commissioned_testing": {
+                "enum": [
+                  true,
+                  false,
+                  "unknown"
+                ]
+              },
+              "independent_execution": {
+                "enum": [
+                  true,
+                  false,
+                  "unknown"
+                ]
+              },
+              "controlled_discovery": {
+                "enum": [
+                  true,
+                  false,
+                  "unknown"
+                ]
+              },
+              "organic_adoption": {
+                "enum": [
+                  true,
+                  false,
+                  "unknown"
+                ]
+              }
+            },
+            "additionalProperties": false
+          },
+          "demonstrates": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "does_not_demonstrate": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "claim_map": {
+      "const": {
+        "C1": [
+          "assessment_semantics.results_are_permission",
+          "assessment_semantics.authorizes_execution"
+        ],
+        "C2": [
+          "assessment_semantics.synthetic",
+          "assessment_semantics.real_world_verification"
+        ],
+        "C3": [
+          "gates.0",
+          "gates.2"
+        ],
+        "C4": [
+          "gates.1",
+          "gate_combination"
+        ],
+        "C5": [
+          "does_not_establish"
+        ],
+        "C6": [
+          "human_approval"
+        ],
+        "C7": [
+          "evidence_summary",
+          "evidence"
+        ],
+        "C8": [
+          "deployment_limits",
+          "hosted_assessment_endpoint"
+        ]
+      }
+    },
+    "evidence_definitions": {
+      "const": {
+        "commissioned_testing": "Run by or for the publisher",
+        "independent_execution": "Reported execution by an uncommissioned third party",
+        "controlled_discovery": "Test navigation to the public materials from a recorded starting point",
+        "organic_adoption": "Unsolicited use by an external party who chose the integration"
+      }
+    }
+  },
+  "additionalProperties": true
+}

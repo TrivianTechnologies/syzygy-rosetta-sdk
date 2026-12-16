@@ -6,11 +6,11 @@ Syzygy Core code. No deployment hook, hosting resource or auto-deploy was create
 
 ## Reproduce locally
 
-Use Python 3.12 in a fresh virtual environment from this repository:
+Use a full Git checkout and a fresh CPython 3.12 virtual environment on Linux x86_64 (glibc 2.34+). See [security notes](../../SECURITY.md).
 
 ```sh
-python -m pip install -r deploy/beacon/requirements.lock
-python -m pip install --no-deps .
+python -m pip install --require-hashes --only-binary=:all: -r deploy/beacon/linux-py312.lock
+python -m pip install --no-index --no-deps --no-build-isolation .
 python -m pytest -q beacon_tests
 python beacon_tests/run_clients.py
 ```
@@ -21,7 +21,7 @@ contract, verifies all three scenarios, and shuts everything down. It does not
 call a model or any public endpoint. These are protocol clients, not independently
 recruited users or autonomous model agents.
 
-To run the original SDK suite as well, install `.[governed]` (the repository's
+To run the original SDK suite as well, install `.[governed,freshness]` (the repository's
 existing immutable TRIA pin), then `python -m pytest -q tests beacon_tests`.
 
 ## Existing-host release procedure
@@ -81,18 +81,3 @@ Stop the beacon process or remove its proxy route to disable all invocation.
 Remove grants and restart for credential revocation. Preserve quota data and
 release evidence. Roll back only to an approved package and lock with the same
 quota ledger; never roll back authority or quota to manufacture available access.
-
-## Cost and remaining deployment gates
-
-Model/API cost is $0 by construction. Newly incurred hosting cost is $0 so far.
-Incremental existing-host cost may be $0 if capacity, persistence and ingress
-already suffice; that has not been verified. As a comparison, Render's pricing
-search result checked 2026-11-08 lists $7/month for its smallest paid web service,
-plus persistent storage, bandwidth/tax and any workspace charges. This is not a
-quote for the user's account or approval to buy a service. Free sleeping services
-do not meet an always-available beacon requirement.
-Sources: https://render.com/pricing and https://render.com/docs/free .
-
-Pending: exact existing host access/configuration; approval for public deployment;
-provider cost cap and privacy/ingress verification; hosted two-client evidence;
-separately configured model-agent trials if required for the final adoption gate.
