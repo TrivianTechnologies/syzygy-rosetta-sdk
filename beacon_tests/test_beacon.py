@@ -109,3 +109,14 @@ def test_global_limit(setup, monkeypatch):
 
 def test_ambiguous_headers(setup):
     assert setup[1].get("/", headers=[("Origin", "http://127.0.0.1"), ("Origin", "https://evil.example")]).status_code == 400
+
+
+def test_grant_scope_and_expiry_at_boot_and_request(setup, tmp_path):
+    _, client, grants = setup
+    for invalid in ({'scope': 'other', 'expires': int(time.time()) + 600},
+                    {'scope': POLICY, 'expires': 0},
+                    {'scope': POLICY, 'expires': True}):
+        with pytest.raises(ValueError):
+            create_app('http://127.0.0.1', {DIGEST: invalid}, str(tmp_path / 'bad.db'))
+    grants[DIGEST]['scope'] = 'other'
+    assert post(client).status_code == 403

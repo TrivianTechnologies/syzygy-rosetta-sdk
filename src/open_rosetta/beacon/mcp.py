@@ -4,6 +4,7 @@ import os
 from urllib.parse import urlsplit
 import httpx
 from mcp.server.fastmcp import FastMCP
+from pydantic import StrictBool
 
 server = FastMCP('Rosetta Beacon assessment-only')
 origin = os.environ['ROSETTA_BEACON_URL']
@@ -21,8 +22,8 @@ def discover_beacon() -> dict:
         return response.json()
 
 @server.tool()
-def assess_synthetic_scenario(scenario: str, consent: bool) -> dict:
-    """With explicit operator authorization, assess current/revoked/unknown synthetic evidence only."""
+def assess_synthetic_scenario(scenario: str, consent: StrictBool) -> dict:
+    """Request a synthetic assessment from the configured host using its scoped grant."""
     if scenario not in ('current', 'revoked', 'unknown') or consent is not True:
         raise ValueError('Valid scenario and explicit consent required')
     with httpx.Client(timeout=10, follow_redirects=False, trust_env=False) as client:
