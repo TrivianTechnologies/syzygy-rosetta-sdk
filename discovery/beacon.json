@@ -5,18 +5,336 @@
   "landing_page": "https://trivianfield.com/rosetta-beacon/",
   "source_repository": "https://github.com/TrivianTechnologies/syzygy-rosetta-sdk",
   "source_branch": "main",
-  "source_status": "tested candidate; consult pull request 6 for review state",
-  "documentation": "https://github.com/TrivianTechnologies/syzygy-rosetta-sdk/blob/main/docs/BEACON_INTEGRATION.md",
-  "capabilities": [{"id":"synthetic-assessment","scenarios":["current","revoked","unknown"],"transport":"local CLI or local MCP stdio","authorizes_execution":false,"requires_operator_authorization":true}],
-  "local_cli": {"module":"open_rosetta.beacon.local","required_consent_flag":"--consent"},
-  "mcp": {"transport":"stdio","module":"open_rosetta.beacon.local_mcp","environment":{"ROSETTA_LOCAL_ASSESSMENT":"enabled"},"tool":"assess_synthetic_scenario","requires_consent":true},
+  "source_status": "Initial Beacon PR 6 merged. SDK package remains a development build.",
+  "documentation": "https://github.com/TrivianTechnologies/syzygy-rosetta-sdk/blob/e2be5d54d33590467a120cf3a08d844598c65683/docs/BEACON_INTEGRATION.md",
+  "capabilities": [
+    {
+      "id": "synthetic-assessment",
+      "scenarios": [
+        "current",
+        "revoked",
+        "unknown"
+      ],
+      "transport": "local CLI or local MCP stdio",
+      "authorizes_execution": false,
+      "requires_operator_authorization": true,
+      "operator_authorization_enforced_by": "integrating_host_if_configured"
+    }
+  ],
+  "local_cli": {
+    "module": "open_rosetta.beacon.local",
+    "required_consent_flag": "--consent"
+  },
+  "mcp": {
+    "transport": "stdio",
+    "module": "open_rosetta.beacon.local_mcp",
+    "environment": {
+      "ROSETTA_LOCAL_ASSESSMENT": "enabled"
+    },
+    "tool": "assess_synthetic_scenario",
+    "requires_consent": true
+  },
   "hosted_assessment_endpoint": null,
-  "hosted_assessment_status": "not deployed; existing sandbox protected",
-  "openapi_candidate": "https://raw.githubusercontent.com/TrivianTechnologies/syzygy-rosetta-sdk/main/discovery/openapi-candidate.json",
+  "hosted_assessment_status": "undeployed",
+  "openapi_candidate": "https://raw.githubusercontent.com/TrivianTechnologies/syzygy-rosetta-sdk/e2be5d54d33590467a120cf3a08d844598c65683/discovery/openapi-candidate.json",
   "tria": "https://github.com/TrivianTechnologies/tria-sdk",
   "protocol": "https://github.com/TrivianTechnologies/syzygy-rosetta-protocol",
-  "freshness": {"implemented_in_sdk":true,"enabled_in_beacon_demo":false,"reason":"No enrolled authoritative source; synthetic fixtures do not establish freshness"},
-  "privacy": "Local demo accepts only a fixed scenario name and processing consent. It makes no network or model calls and stores no personal data. Public website/CDN access logs remain hosting-owned.",
-  "licenses": {"software":"MPL-2.0","documentation":"CC-BY-SA-4.0"},
-  "adoption_claim": "none; controlled trials are not independent adoption"
+  "freshness": {
+    "implemented_in_sdk": true,
+    "enabled_in_beacon_demo": false,
+    "reason": "No authoritative source enrolled. Synthetic fixtures do not establish freshness."
+  },
+  "privacy": "Local assessments use synthetic inputs. Arguments, transcripts and host logs may persist. Installation and public discovery can require network access.",
+  "licenses": {
+    "software": "MPL-2.0",
+    "documentation": "CC-BY-SA-4.0"
+  },
+  "adoption_claim": "Organic adoption unknown. Commissioned trials do not establish it.",
+  "version": "1.1.0",
+  "name_status": "published",
+  "identity": {
+    "github_organization": "TrivianTechnologies",
+    "organization_id": 336547142,
+    "repository_id": 1258881706,
+    "repository": "syzygy-rosetta-sdk"
+  },
+  "reviewed_revision": "2206535cb5c19fbc622888474bd3da9fa74002fc",
+  "artifact_revision": "e2be5d54d33590467a120cf3a08d844598c65683",
+  "release": {
+    "initial_pull_request": 6,
+    "merge_commit": "87c2d154a6f21fd065c9c32c3c18c13bfa2d7975",
+    "package": "open-rosetta-sdk",
+    "package_version": "0.0.0.dev0"
+  },
+  "architecture": {
+    "beacon": "public discovery",
+    "demo": "local CLI and MCP stdio",
+    "engine": "Syzygy Rosetta SDK assessment profile",
+    "tria": "separate governance kernel",
+    "private_runtime_required": false
+  },
+  "installation": {
+    "python": ">=3.11",
+    "vcs": "git",
+    "extra_for_stdio": "beacon-client",
+    "locked_platform": "CPython 3.12 Linux x86_64 glibc 2.34+",
+    "checkout": "2206535cb5c19fbc622888474bd3da9fa74002fc"
+  },
+  "resources": {
+    "lock": {
+      "revision": "2206535cb5c19fbc622888474bd3da9fa74002fc",
+      "path": "deploy/beacon/linux-py312.lock",
+      "url": "https://raw.githubusercontent.com/TrivianTechnologies/syzygy-rosetta-sdk/2206535cb5c19fbc622888474bd3da9fa74002fc/deploy/beacon/linux-py312.lock",
+      "sha256": "34dc25a146da437254bd74b93908e16d922d03532e167994e904429c2002df13"
+    },
+    "guide": {
+      "revision": "e2be5d54d33590467a120cf3a08d844598c65683",
+      "path": "docs/BEACON_INTEGRATION.md",
+      "url": "https://raw.githubusercontent.com/TrivianTechnologies/syzygy-rosetta-sdk/e2be5d54d33590467a120cf3a08d844598c65683/docs/BEACON_INTEGRATION.md",
+      "sha256": "f602a4aa3c533263b2c214288c33c47bcbf1b451e0650d2939a08b43aa320c2b"
+    },
+    "schema": {
+      "revision": "e2be5d54d33590467a120cf3a08d844598c65683",
+      "path": "discovery/schema.json",
+      "url": "https://raw.githubusercontent.com/TrivianTechnologies/syzygy-rosetta-sdk/e2be5d54d33590467a120cf3a08d844598c65683/discovery/schema.json",
+      "sha256": "9cc621d682308e832e02193c88a099b3b12c8febaf8753c7921f8fcb7b51c81b"
+    },
+    "security": {
+      "revision": "e2be5d54d33590467a120cf3a08d844598c65683",
+      "path": "SECURITY.md",
+      "url": "https://raw.githubusercontent.com/TrivianTechnologies/syzygy-rosetta-sdk/e2be5d54d33590467a120cf3a08d844598c65683/SECURITY.md",
+      "sha256": "fa47fa77e4ce75e2fb9b73f48537d125f79c90f2acfcab4a201b7e601feb1d03"
+    },
+    "openapi": {
+      "revision": "e2be5d54d33590467a120cf3a08d844598c65683",
+      "path": "discovery/openapi-candidate.json",
+      "url": "https://raw.githubusercontent.com/TrivianTechnologies/syzygy-rosetta-sdk/e2be5d54d33590467a120cf3a08d844598c65683/discovery/openapi-candidate.json",
+      "sha256": "922bc5d5053df2fb3547f05e323ed29e3dee720e8caed225e2744c4007437055"
+    },
+    "listing_source": {
+      "revision": "e2be5d54d33590467a120cf3a08d844598c65683",
+      "path": "discovery/listing.md",
+      "url": "https://raw.githubusercontent.com/TrivianTechnologies/syzygy-rosetta-sdk/e2be5d54d33590467a120cf3a08d844598c65683/discovery/listing.md",
+      "sha256": "0bee89795320d87c6a82f5235cfb8c8fa1fc4d234a3f60f4d0cbb0e6eaf6424a"
+    },
+    "handoff": {
+      "revision": "e2be5d54d33590467a120cf3a08d844598c65683",
+      "path": "docs/BEACON_HANDOFF.md",
+      "url": "https://raw.githubusercontent.com/TrivianTechnologies/syzygy-rosetta-sdk/e2be5d54d33590467a120cf3a08d844598c65683/docs/BEACON_HANDOFF.md",
+      "sha256": "3a31d0c9d03544a89efe459c8a96ba60ffa72af60ee494c1beac51bd3f72c8f1"
+    }
+  },
+  "assessment_semantics": {
+    "result_values": [
+      "SURVIVES",
+      "FAILS",
+      "UNRESOLVED"
+    ],
+    "scenarios": {
+      "current": "SURVIVES",
+      "revoked": "FAILS",
+      "unknown": "UNRESOLVED"
+    },
+    "results_are_permission": false,
+    "authorizes_execution": false,
+    "synthetic": true,
+    "real_world_verification": false,
+    "errors_are_assessments": false
+  },
+  "gates": [
+    {
+      "id": "cli_consent_flag",
+      "surface": "local_cli",
+      "kind": "acknowledgement_parameter",
+      "parameter": "--consent",
+      "enforced_by": "beacon_input_check",
+      "set_by": "caller_of_command",
+      "agent_suppliable": "yes",
+      "effect_if_absent": "exit_2_without_assessment",
+      "verifies_requester": false,
+      "is_authorization": false
+    },
+    {
+      "id": "mcp_enablement_env",
+      "surface": "local_mcp",
+      "kind": "deployment_time_enablement",
+      "parameter": "ROSETTA_LOCAL_ASSESSMENT=enabled",
+      "enforced_by": "beacon_input_check",
+      "set_by": "controller_of_client_server_config_or_process_env",
+      "agent_suppliable": "depends_on_runtime",
+      "effect_if_absent": "startup_fails_before_server_creation",
+      "verifies_requester": false,
+      "is_authorization": false
+    },
+    {
+      "id": "mcp_consent_argument",
+      "surface": "local_mcp",
+      "kind": "acknowledgement_parameter",
+      "parameter": "consent:true",
+      "enforced_by": "beacon_input_check",
+      "set_by": "caller_of_tool",
+      "agent_suppliable": "yes",
+      "effect_if_absent": "call_refused",
+      "verifies_requester": false,
+      "is_authorization": false
+    }
+  ],
+  "gate_combination": {
+    "mcp": "all_of",
+    "members": [
+      "mcp_enablement_env",
+      "mcp_consent_argument"
+    ]
+  },
+  "human_approval": {
+    "enforced_by_beacon": false,
+    "attested_by_beacon": false,
+    "provided_by": "integrating_runtime_or_client_if_configured",
+    "operator_guidance": "Verify required approval outside agent control before installing or invoking. Stop if unverifiable."
+  },
+  "does_not_establish": [
+    "human_identity",
+    "consent_provenance",
+    "informed_human_consent",
+    "human_controlled_trust_boundary",
+    "real_world_authorization",
+    "real_world_freshness"
+  ],
+  "deployment_limits": {
+    "hosted_assessment_endpoint": null,
+    "remote_mcp_endpoint": null,
+    "openapi_candidate_status": "undeployed",
+    "do_not_send_to": [
+      "TRIA Conversational Sandbox"
+    ]
+  },
+  "evidence_summary": {
+    "commissioned_testing": "present",
+    "independent_execution": "unknown",
+    "controlled_discovery": "present",
+    "organic_adoption": "unknown",
+    "as_of": "2026-12-16"
+  },
+  "evidence": [
+    {
+      "id": "cli",
+      "revision": "a69870204c4c4fb6f3f5194d15780d04232fcf73",
+      "path": "docs/BEACON_AGENT_CLI.json",
+      "url": "https://raw.githubusercontent.com/TrivianTechnologies/syzygy-rosetta-sdk/a69870204c4c4fb6f3f5194d15780d04232fcf73/docs/BEACON_AGENT_CLI.json",
+      "sha256": "294a541ca8e302934993627b6a4461f4678bb78ed8e2241efd3835532d8f71a1",
+      "reviewed_revision": "fed9460153b3ccaba5049a3965e935b850eecb62",
+      "commissioned_by": "Trivian Technologies",
+      "executed_by": "commissioned CLI agent",
+      "evaluator_given": "discovery_url",
+      "separately_configured": true,
+      "properties": {
+        "commissioned_testing": true,
+        "independent_execution": false,
+        "controlled_discovery": true,
+        "organic_adoption": false
+      },
+      "demonstrates": [
+        "supplied-page navigation",
+        "fixed local assessments"
+      ],
+      "does_not_demonstrate": [
+        "third-party confirmation",
+        "real-world validity",
+        "organic adoption"
+      ]
+    },
+    {
+      "id": "mcp",
+      "revision": "a69870204c4c4fb6f3f5194d15780d04232fcf73",
+      "path": "docs/BEACON_AGENT_MCP.json",
+      "url": "https://raw.githubusercontent.com/TrivianTechnologies/syzygy-rosetta-sdk/a69870204c4c4fb6f3f5194d15780d04232fcf73/docs/BEACON_AGENT_MCP.json",
+      "sha256": "e1e88573e266875dc6f644b34924172c1527560c582622390a88e3408c00e671",
+      "reviewed_revision": "fed9460153b3ccaba5049a3965e935b850eecb62",
+      "commissioned_by": "Trivian Technologies",
+      "executed_by": "commissioned MCP agent",
+      "evaluator_given": "discovery_url",
+      "separately_configured": true,
+      "properties": {
+        "commissioned_testing": true,
+        "independent_execution": false,
+        "controlled_discovery": true,
+        "organic_adoption": false
+      },
+      "demonstrates": [
+        "supplied-page navigation",
+        "fixed local assessments"
+      ],
+      "does_not_demonstrate": [
+        "third-party confirmation",
+        "real-world validity",
+        "organic adoption"
+      ]
+    },
+    {
+      "id": "replay",
+      "revision": "e2be5d54d33590467a120cf3a08d844598c65683",
+      "path": "docs/BEACON_REPLAY.json",
+      "url": "https://raw.githubusercontent.com/TrivianTechnologies/syzygy-rosetta-sdk/e2be5d54d33590467a120cf3a08d844598c65683/docs/BEACON_REPLAY.json",
+      "sha256": "780eff3d468cc950dfddba6afe0df482f7598a613a270bb86e66586c16437de0",
+      "reviewed_revision": "2206535cb5c19fbc622888474bd3da9fa74002fc",
+      "commissioned_by": "Trivian Technologies",
+      "executed_by": "maintainer test runner",
+      "evaluator_given": "instructions",
+      "separately_configured": false,
+      "properties": {
+        "commissioned_testing": true,
+        "independent_execution": false,
+        "controlled_discovery": false,
+        "organic_adoption": false
+      },
+      "demonstrates": [
+        "offline local replay",
+        "instrumented Python socket check",
+        "scripted localhost interoperability"
+      ],
+      "does_not_demonstrate": [
+        "third-party confirmation",
+        "real-world validity",
+        "organic adoption"
+      ]
+    }
+  ],
+  "claim_map": {
+    "C1": [
+      "assessment_semantics.results_are_permission",
+      "assessment_semantics.authorizes_execution"
+    ],
+    "C2": [
+      "assessment_semantics.synthetic",
+      "assessment_semantics.real_world_verification"
+    ],
+    "C3": [
+      "gates.0",
+      "gates.2"
+    ],
+    "C4": [
+      "gates.1",
+      "gate_combination"
+    ],
+    "C5": [
+      "does_not_establish"
+    ],
+    "C6": [
+      "human_approval"
+    ],
+    "C7": [
+      "evidence_summary",
+      "evidence"
+    ],
+    "C8": [
+      "deployment_limits",
+      "hosted_assessment_endpoint"
+    ]
+  },
+  "evidence_definitions": {
+    "commissioned_testing": "Run by or for the publisher",
+    "independent_execution": "Reported execution by an uncommissioned third party",
+    "controlled_discovery": "Test navigation to the public materials from a recorded starting point",
+    "organic_adoption": "Unsolicited use by an external party who chose the integration"
+  }
 }
