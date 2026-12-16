@@ -26,8 +26,9 @@ async def main():
                 result=json.loads(response.content[0].text)
                 assert result['verdict']==verdict and result['authorizes_execution'] is False
                 rows.append({'scenario':scenario,'verdict':result['verdict'],'authorizes_execution':False})
-            denied=await client.call_tool('assess_synthetic_scenario',{'scenario':'current','consent':False})
-            assert denied.isError
+            for invalid in (False, 'true', 1):
+                denied = await client.call_tool('assess_synthetic_scenario', {'scenario':'current','consent':invalid})
+                assert denied.isError
             print(json.dumps({'client':'official-python-mcp','protocol':initialized.protocolVersion,
                               'discovery':'MCP tools/list + discover_beacon','results':rows,'consent_denial':True}))
 asyncio.run(main())

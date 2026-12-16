@@ -72,29 +72,3 @@ independently recruited users or model-driven autonomous agents. They establish
 local interoperability. They do not establish autonomous discovery, public
 availability, organic adoption, real-world consent correctness, scientific
 validity, benefit, production readiness or resolution of F033.
-
-## Costs, operations and remaining gates
-
-Runtime model/API spend: **$0**, with no provider transport. New hosting spend:
-**$0 incurred**. Reusing existing paid capacity could have $0 incremental compute
-cost, but capacity/persistence/ingress are unverified. A comparison baseline is
-approximately $7/month for a small always-on Render web service, plus disk,
-bandwidth/taxes and applicable workspace charges, subject to the actual account
-quote. Pricing source checked 2026-11-08: https://render.com/pricing .
-
-Durable ceiling: 10000 assessment attempts per ledger; 10 requests per credential
-per minute and 120 HTTP requests globally per minute. The application does not
-impose a hard hosting-dollar cap. Require host-level billing controls, no scaling,
-CPU/memory/ingress limits, persistent owner-only SQLite and blocked runtime egress.
-An attacker can exhaust the global quota and deny availability; this intentionally
-favors bounded resource use. A host compromise bypasses application assumptions.
-
-Monitor health every five minutes, aggregate counters and errors daily during the
-pilot, quota at 80%, storage persistence, TLS expiry and restarts. See deployment
-instructions for credential rotation and rollback. Credentials require initial
-operator provisioning; no per-request manual introduction or active human session.
-
-Release blockers: verified existing hosting target/access and ingress configuration;
-principal approval for that exact public deployment and any added recurring cost;
-public TLS/privacy/restart checks and hosted two-client trial. Model-driven agent
-trials and independently observed adoption remain separate unmet evidence gates.

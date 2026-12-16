@@ -1,14 +1,14 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "Rosetta Beacon",
+    "title": "UNDEPLOYED — Rosetta Beacon HTTP candidate",
     "version": "0.1.0",
-    "description": "UNDEPLOYED HTTP candidate. No public assessment server is available. See the discovery manifest for authorized local integration."
+    "description": "Documentation only. Do not invoke or send credentials. The public Beacon supports discovery and local evaluation only."
   },
   "paths": {
     "/.well-known/rosetta-beacon.json": {
       "get": {
-        "summary": "Manifest",
+        "summary": "UNDEPLOYED — Manifest",
         "operationId": "manifest__well_known_rosetta_beacon_json_get",
         "responses": {
           "200": {
@@ -19,12 +19,13 @@
               }
             }
           }
-        }
+        },
+        "x-invocable": false
       }
     },
     "/v1/assess": {
       "post": {
-        "summary": "Assessment",
+        "summary": "UNDEPLOYED — Assessment",
         "description": "Fixed synthetic Rosetta assessment. Never authorizes execution. Explicit processing consent and scoped bearer required.",
         "operationId": "assessSyntheticScenario",
         "requestBody": {
@@ -49,21 +50,36 @@
             }
           },
           "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
+            "description": "Invalid request fields"
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "401": {
+            "description": "Missing credential"
+          },
+          "403": {
+            "description": "Denied"
+          },
+          "413": {
+            "description": "Body too large"
+          },
+          "415": {
+            "description": "JSON required"
+          },
+          "429": {
+            "description": "Rate or quota exceeded"
+          },
+          "503": {
+            "description": "Unavailable"
           }
         },
         "security": [
           {
             "HTTPBearer": []
           }
-        ]
+        ],
+        "x-invocable": false
       }
     }
   },
@@ -82,7 +98,8 @@
           },
           "consent": {
             "type": "boolean",
-            "title": "Consent"
+            "title": "Consent",
+            "description": "Only true permits synthetic processing under a separate scoped grant."
           }
         },
         "additionalProperties": false,
@@ -212,5 +229,12 @@
       }
     }
   },
-  "servers": []
+  "servers": [
+    {
+      "url": "https://rosetta-beacon.invalid",
+      "description": "UNDEPLOYED. Reserved placeholder only."
+    }
+  ],
+  "x-deployment-status": "undeployed",
+  "x-invocable": false
 }

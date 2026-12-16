@@ -1,12 +1,12 @@
 # SPDX-License-Identifier: MPL-2.0
-"""Explicitly authorized local assessment; no server, model, secret or network."""
+"""Run a synthetic assessment after host approval. The flag is a caller acknowledgement."""
 import argparse
 import json
 from .demo import demonstrate
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--consent', action='store_true', help='Authorize this synthetic local assessment')
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
+    parser.add_argument('--consent', action='store_true', help='Acknowledge synthetic processing only')
     parser.add_argument('--scenario', choices=('current','revoked','unknown'), required=True)
     args = parser.parse_args()
     if not args.consent:

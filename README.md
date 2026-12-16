@@ -52,17 +52,16 @@ and normative commitments.
 
 ## Rosetta Beacon
 
-Start at the [public Beacon](https://trivianfield.com/rosetta-beacon/), read the
-[discovery manifest (JSON)](https://raw.githubusercontent.com/TrivianTechnologies/syzygy-rosetta-sdk/main/discovery/beacon.json),
-or follow the [local CLI and MCP integration guide](docs/BEACON_INTEGRATION.md).
-PR [#6](https://github.com/TrivianTechnologies/syzygy-rosetta-sdk/pull/6) is merged;
-the [handoff](docs/BEACON_HANDOFF.md) records the pinned evaluation and its limits.
+[Public discovery](https://trivianfield.com/rosetta-beacon/) ·
+[Machine manifest](https://raw.githubusercontent.com/TrivianTechnologies/syzygy-rosetta-sdk/main/discovery/beacon.json) ·
+[CLI and MCP guide](docs/BEACON_INTEGRATION.md) · [Security](SECURITY.md)
 
-Rosetta offers assessment, not authorization. The local demo accepts only fixed
-synthetic scenarios and requires explicit consent. The separate
-[TRIA SDK](https://github.com/TrivianTechnologies/tria-sdk) provides the
-relationship, consent and scoped authorization integration path. No hosted
-assessment API or remote MCP server is deployed. The
-[OpenAPI candidate](discovery/openapi-candidate.json) has no public server.
-An optional [freshness observation](docs/FRESHNESS.md) exists in the SDK; the
-synthetic Beacon demo does not verify a real source.
+Rosetta Beacon is the discovery entry for the Syzygy Rosetta SDK. The local
+demo evaluates three fixed synthetic scenarios. Its caller acknowledgements
+cannot establish human approval. No verdict grants permission to act.
+[TRIA](https://github.com/TrivianTechnologies/tria-sdk) handles separate
+governance concerns. [Freshness](docs/FRESHNESS.md) is available in the SDK
+and disabled in the demo. There is no hosted assessment or remote MCP endpoint.
+The [OpenAPI candidate](discovery/openapi-candidate.json) is undeployed.
+[PR #6](https://github.com/TrivianTechnologies/syzygy-rosetta-sdk/pull/6)
+merged the initial work. See [evidence and limits](docs/BEACON_HANDOFF.md).

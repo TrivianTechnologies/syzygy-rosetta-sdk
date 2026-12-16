@@ -1,0 +1,73 @@
+{
+  "as_of": "2026-12-16",
+  "reviewed_revision": "2206535cb5c19fbc622888474bd3da9fa74002fc",
+  "scope": "Maintainer regression replay. No new third-party or organic use is inferred.",
+  "platform": "Linux x86_64, CPython 3.12.16",
+  "install": "41 wheel hashes verified offline, pip check passed",
+  "beacon_runtime_tests": "40 passed, 1 warning in 12.54s",
+  "network_isolated_tests": "14 passed in 8.60s",
+  "isolation": "unshare -Urn, installed CLI and local MCP stdio",
+  "observation": {
+    "cpython": "3.12.16",
+    "socket_control_intercepted": true,
+    "observed_socket_events_excluding_unix_creation": 0,
+    "cli_and_mcp_each": {
+      "current": "SURVIVES",
+      "revoked": "FAILS",
+      "unknown": "UNRESOLVED"
+    },
+    "authorizes_execution": false
+  },
+  "limits": "CPython audit hook after startup in local CLI and stdio server only. No native interception or packet capture. Separate HTTP replay uses loopback.",
+  "loopback": {
+    "scope": "authorized synthetic localhost interoperability; not independent adoption or LLM-agent validation",
+    "separate_processes": true,
+    "distinct_credentials": true,
+    "clients": [
+      {
+        "client": "stdlib-urllib",
+        "discovery": "manifest + OpenAPI operationId",
+        "results": [
+          {
+            "scenario": "current",
+            "verdict": "SURVIVES",
+            "authorizes_execution": false
+          },
+          {
+            "scenario": "revoked",
+            "verdict": "FAILS",
+            "authorizes_execution": false
+          },
+          {
+            "scenario": "unknown",
+            "verdict": "UNRESOLVED",
+            "authorizes_execution": false
+          }
+        ]
+      },
+      {
+        "client": "official-python-mcp",
+        "protocol": "2025-11-25",
+        "discovery": "MCP tools/list + discover_beacon",
+        "results": [
+          {
+            "scenario": "current",
+            "verdict": "SURVIVES",
+            "authorizes_execution": false
+          },
+          {
+            "scenario": "revoked",
+            "verdict": "FAILS",
+            "authorizes_execution": false
+          },
+          {
+            "scenario": "unknown",
+            "verdict": "UNRESOLVED",
+            "authorizes_execution": false
+          }
+        ],
+        "consent_denial": true
+      }
+    ]
+  }
+}

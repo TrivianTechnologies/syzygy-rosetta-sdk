@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MPL-2.0
-"""Explicitly authorized local integration test. Secrets never leave subprocess env."""
+"""Explicitly authorized local integration test. Ephemeral bearer grants cross loopback only."""
 import hashlib
 import json
 import os
